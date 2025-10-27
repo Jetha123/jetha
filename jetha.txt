@@ -1,0 +1,257 @@
+#########10 HDFS commands##################
+1. Help Command
+hdfs dfs -help ls
+
+2. List Files and Directories
+hdfs dfs -ls /
+
+3. Create New Directory
+hdfs dfs -mkdir /myfile
+
+4. List Directory After Creation
+hdfs dfs -ls /
+
+5. List All Files Recursively
+hdfs dfs -ls -R /
+
+6. Copy File from Local to HDFS
+hdfs dfs -put /home/user/Desktop/newfile.txt /myfile/newfile.txt
+
+7. Retrieve File from HDFS to Local
+hdfs dfs -get /myfile/newfile.txt /home/user/Desktop/newfile.txt
+
+8. Display File Content in HDFS
+hdfs dfs -cat /myfile/newfile.txt
+
+9. Display Last Lines of File
+hdfs dfs -tail /myfile/newfile.txt
+
+10. Remove File from HDFS
+hdfs dfs -rm /myfile/newfile.txt
+
+
+##############MONGODB###############
+Note: type mongosh in terminal to run 
+
+1. Start MongoDB Shell
+mongosh
+
+2. Show Databases
+show dbs
+
+3. Create / Switch Database
+use pragati
+
+4. Show Collections
+show collections
+
+5. Insert One Document
+db.students.insertOne({name:"abc",lastname:"pqr",age:"20",college:"ltcoe"})
+
+6. Insert Multiple Documents
+db.students.insertMany([
+{name:"xxx",lastname:"yyy",age:"21",college:"ltce"},
+{name:"zzz",lastname:"ppp",age:"23",college:"ltcoe"}
+])
+
+7. Display All Documents
+db.students.find()
+
+8. Display Specific Documents
+db.students.find({college:"ltcoe"})
+
+9. Display One Document
+db.students.findOne()
+
+10. Update One Document
+db.students.updateOne({name:"abc"},{$set:{college:"mu"}})
+
+11. Add New Field
+db.students.updateOne({name:"abc"},{$set:{cgpa:9.1}})
+
+12. Update All Documents
+db.students.updateMany({},{$set:{college:"BE"}})
+
+13. Delete One Document
+db.students.deleteOne({name:"abc"})
+
+14. Delete Multiple Documents
+db.students.deleteMany({})
+
+15. Drop Collection
+db.students.drop()
+
+16. Drop Database
+db.dropDatabase()
+
+
+
+###########DGIM ALGORITHM###############
+class DGIM:
+    def __init__(self, window_size):
+        self.window_size = window_size
+        self.buckets = []
+        self.current_time = 0
+
+    def add(self, bit):
+        self.current_time += 1
+        if bit == 1:
+            self.buckets.insert(0, (1, self.current_time))
+            self._merge()
+        self._expire()
+
+    def _merge(self):
+        i = 0
+        while i < len(self.buckets) - 2:
+            if (self.buckets[i][0] == self.buckets[i + 1][0] == self.buckets[i + 2][0]):
+                self.buckets[i + 1] = (self.buckets[i + 1][0] * 2, self.buckets[i + 1][1])
+                del self.buckets[i]
+            else:
+                i += 1
+
+    def _expire(self):
+        while self.buckets and (self.current_time - self.buckets[-1][1]) >= self.window_size:
+            self.buckets.pop()
+
+    def query(self, k):
+        total = 0
+        t = self.current_time
+        for size, timestamp in self.buckets:
+            if t - timestamp < k:
+                total += size
+            else:
+                total += size / 2
+                break
+        return int(total)
+
+
+n = int(input("Enter window size: "))
+dgim = DGIM(n)
+stream = input("Enter binary stream (e.g., 0101101): ")
+
+for bit in stream:
+    dgim.add(int(bit))
+
+k = int(input("Enter k (to count last k bits): "))
+print("Estimated number of 1s in last", k, "bits:", dgim.query(k))
+
+
+Output:
+Enter window size: 12
+Enter binary stream (e.g., 0101101): 100011010101101
+Enter k (to count last k bits): 11
+Estimated number of 1s in last 11 bits: 7
+
+
+
+
+########################HIVE####################
+Note: type hive to enter into hive shell
+
+List Databases: SHOW DATABASES;
+
+Create Database: CREATE DATABASE mohan;
+
+Switch Database: USE mohan;
+
+Force Delete Database (and all tables): DROP DATABASE mohan CASCADE;
+
+Table and Data Commands
+Create Table: CREATE TABLE students(id INT, name STRING, college STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
+
+Show Table Structure: DESCRIBE students;
+
+Load Local Data: LOAD DATA LOCAL INPATH '/home/cloudera/sample.csv' INTO TABLE students;
+
+Query Data: SELECT * FROM students;
+
+
+
+#############################Visualisation using R###########3
+# -------------------------------
+# 📊 Simple Data Visualization in R
+# Dataset: iris (inbuilt)
+# -------------------------------
+
+# Step 1: Install and load ggplot2
+install.packages("ggplot2")
+library(ggplot2)
+
+# Step 2: Load simple inbuilt dataset
+data("iris")
+head(iris)
+
+# -------------------------------
+# 🌼 GRAPH 1: Scatter Plot
+# -------------------------------
+ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
+  geom_point(size = 3) +
+  ggtitle("Scatter Plot: Sepal Length vs Sepal Width") +
+  theme_minimal()
+
+# -------------------------------
+# 🌼 GRAPH 2: Histogram
+# -------------------------------
+ggplot(iris, aes(x = Petal.Length, fill = Species)) +
+  geom_histogram(binwidth = 0.5, color = "black") +
+  ggtitle("Histogram: Petal Length Distribution") +
+  theme_minimal()
+
+
+
+###################R scripts####################
+ 1.Print a message
+print("Hello, R World!")
+
+ 2. Assign and add numbers
+a <- 10
+b <- 20
+sum_result <- a + b
+print(paste("Sum =", sum_result))
+
+ 3. Subtraction
+sub_result <- a - b
+print(paste("Difference =", sub_result))
+
+4. Multiplication
+mul_result <- a * b
+print(paste("Product =", mul_result))
+
+5.Division
+div_result <- a / b
+print(paste("Division =", div_result))
+
+6.Create a vector
+numbers <- c(2, 4, 6, 8, 10)
+print(numbers)
+
+7. Sum of vector
+print(sum(numbers))
+
+8.Count elements
+print(length(numbers))
+
+9. Mean, Max, Min
+print(mean(numbers))
+print(max(numbers))
+print(min(numbers))
+
+10. Simple Loop
+for (x in numbers) {
+  print(paste("Number:", x))
+}
+
+ 11.Conditional Statement
+if (a > b) {
+  print("a is greater")
+} else {
+  print("b is greater")
+}
+
+
+
+
+
+
+
+
