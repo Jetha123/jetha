@@ -147,6 +147,17 @@ Estimated number of 1s in last 11 bits: 7
 
 ########################HIVE####################
 Note: type hive to enter into hive shell
+Linux Step 1: Create CSV File
+
+Command: touch sample.csv
+
+Detail: Creates the empty .csv file (sample.csv) on your local machine (/home/cloudera). This file must be created first to hold the data you want to load.
+
+Linux Step 2: Add Data to CSV
+
+Command: vi sample.csv
+
+Detail: Opens the file using the vi editor to allow you to manually type in the comma-separated data (your CSV content). (Remember to press i to insert text, and Esc then :wq to save and quit).
 
 List Databases: SHOW DATABASES;
 
